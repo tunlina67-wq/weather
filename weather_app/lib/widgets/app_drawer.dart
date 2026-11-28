@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../models/location.dart';
 
-/// Side drawer: location dropdown, the user's saved cities, and links
-/// to Settings and About.
 class AppDrawer extends StatelessWidget {
-  final List<Location> locations; // preset cities + saved cities
+  final List<Location> locations; 
   final Location selected;
   final List<Location> savedCities;
   final ValueChanged<Location> onLocationChanged;
@@ -28,7 +26,7 @@ class AppDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // The dropdown needs the selected value to be one of its items.
+
     var selectedIndex = locations.indexWhere((l) => l.samePlace(selected));
     if (selectedIndex < 0) selectedIndex = 0;
 

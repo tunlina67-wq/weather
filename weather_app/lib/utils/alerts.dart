@@ -1,10 +1,5 @@
 import '../models/weather.dart';
 
-/// In-app extreme weather warnings worked out from the forecast.
-///
-/// Open-Meteo has no official alerts, so we check today's and tomorrow's
-/// forecast against simple thresholds. Providers that do send official
-/// alerts (WeatherAPI.com) add them through [WeatherReport.officialAlerts].
 List<String> buildAlerts(WeatherReport report) {
   final alerts = <String>[...report.officialAlerts];
   final days = report.daily.take(2).toList();

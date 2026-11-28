@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../services/backend_service.dart';
 
-/// Feedback form. Saved to the feedback table in TiDB.
+
 class FeedbackScreen extends StatefulWidget {
   final BackendService backend;
 

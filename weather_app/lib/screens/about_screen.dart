@@ -4,7 +4,7 @@ import '../services/backend_service.dart';
 import '../utils/links.dart';
 import 'feedback_screen.dart';
 
-/// Terms of service, privacy notice and feedback.
+
 class AboutScreen extends StatelessWidget {
   final BackendService backend;
 

@@ -1,6 +1,5 @@
 import '../models/location.dart';
 
-/// Cities shown in the drawer dropdown. Add more here.
 const List<Location> presetLocations = [
   Location(
       name: 'Bangkok',

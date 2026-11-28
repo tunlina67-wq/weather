@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-/// Small card in the details grid, e.g. "UV index  7  High".
+
 class DetailTile extends StatelessWidget {
   final IconData icon;
   final String title;
   final String value;
   final String? note;
 
-  /// Called when the tile is tapped. Leave null for a tile that does nothing.
+
   final VoidCallback? onTap;
 
   const DetailTile({
@@ -22,7 +22,7 @@ class DetailTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      // Keeps the tap ripple inside the card's rounded corners.
+
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../services/settings_store.dart';
 
-/// °C/°F and alerts switches. Sends the new settings back with Navigator.pop.
+
 class SettingsScreen extends StatefulWidget {
   final AppSettings settings;
 
@@ -23,7 +23,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // PopScope sends the settings back when the user presses back.
+ 
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {

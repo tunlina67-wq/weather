@@ -6,7 +6,7 @@ import '../config.dart';
 import '../models/location.dart';
 import 'settings_store.dart';
 
-/// Talks to our own Node + TiDB backend (folder weather_backend).
+
 class BackendService {
   final http.Client _client;
   final String baseUrl;
@@ -38,7 +38,7 @@ class BackendService {
         .toList();
   }
 
-  /// Saves a city and returns it with the id TiDB gave it.
+
   Future<Location> addCity(Location city) async {
     _checkConfigured();
     final body = jsonEncode(

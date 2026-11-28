@@ -4,7 +4,7 @@ import '../models/weather.dart';
 import '../utils/units.dart';
 import '../utils/weather_codes.dart';
 
-/// One row of the daily forecast: day, icon, rain %, high and low.
+
 class ForecastTile extends StatelessWidget {
   final DailyForecast day;
   final int index;

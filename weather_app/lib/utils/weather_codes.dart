@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Turns a WMO weather code (used by Open-Meteo) into a label and icon.
-/// Code table: https://open-meteo.com/en/docs (section "WMO Weather interpretation codes").
 String weatherLabel(int code) {
   switch (code) {
     case 0:

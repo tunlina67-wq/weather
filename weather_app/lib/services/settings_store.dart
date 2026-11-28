@@ -6,7 +6,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/locations.dart';
 import '../models/location.dart';
 
-/// User settings, saved on the phone so they survive a restart.
 class AppSettings {
   final bool useFahrenheit;
   final bool alertsEnabled;
@@ -43,7 +42,7 @@ class SettingsStore {
         location = Location.fromJson(
             json.decode(savedLocation) as Map<String, dynamic>);
       } catch (_) {
-        // Old or broken value: keep the first preset city.
+
       }
     }
     return AppSettings(
@@ -61,8 +60,6 @@ class SettingsStore {
         _locationKey, json.encode(settings.location.toJson()));
   }
 
-  /// A random id made once per phone. The backend uses it to keep each
-  /// phone's saved cities apart, since the app has no login.
   static Future<String> deviceId() async {
     final prefs = await SharedPreferences.getInstance();
     var id = prefs.getString(_deviceIdKey);

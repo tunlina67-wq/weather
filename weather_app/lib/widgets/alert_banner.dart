@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Red box at the top of Home listing extreme weather warnings.
 class AlertBanner extends StatelessWidget {
   final List<String> alerts;
 

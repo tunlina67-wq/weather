@@ -19,8 +19,6 @@ class OpenMeteoProvider implements WeatherProvider {
   @override
   String get websiteUrl => 'https://open-meteo.com/';
 
-  // Open-Meteo has no page per city, but its docs pages show a live
-  // forecast and chart for the coordinates in the link.
   @override
   String forecastPageUrl(Location location) =>
       Uri.https('open-meteo.com', '/en/docs', _coords(location)).toString();
@@ -37,7 +35,7 @@ class OpenMeteoProvider implements WeatherProvider {
 
   @override
   Future<WeatherReport> fetchReport(Location location) async {
-    // Both calls run at the same time.
+
     final results = await Future.wait([
       _fetchForecast(location),
       _fetchAirQuality(location),
@@ -71,8 +69,7 @@ class OpenMeteoProvider implements WeatherProvider {
     return json.decode(response.body) as Map<String, dynamic>;
   }
 
-  /// Air quality is a separate Open-Meteo API. If it fails, the rest of
-  /// the screen still works, so we return null instead of throwing.
+
   Future<AirQuality?> _fetchAirQuality(Location location) async {
     try {
       final url =
@@ -128,7 +125,6 @@ class OpenMeteoProvider implements WeatherProvider {
     return days;
   }
 
-  /// JSON numbers can be int, double or null.
   double _toDouble(dynamic value) =>
       value == null ? 0 : (value as num).toDouble();
 }

@@ -4,8 +4,7 @@ import '../models/location.dart';
 import '../services/backend_service.dart';
 import '../services/city_search.dart';
 
-/// Search for a city by name and save it to TiDB.
-/// Returns the saved city with Navigator.pop.
+
 class AddCityScreen extends StatefulWidget {
   final BackendService backend;
   final CitySearch citySearch;

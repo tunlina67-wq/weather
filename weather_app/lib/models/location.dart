@@ -1,7 +1,3 @@
-/// A city the user can pick from the drawer.
-///
-/// Preset cities have no [id]. Cities the user saved come from the
-/// backend (TiDB) and carry the row id, which is needed to delete them.
 class Location {
   final int? id;
   final String name;
@@ -39,7 +35,6 @@ class Location {
         'longitude': longitude,
       };
 
-  /// Two locations are the same place if name and coordinates match.
   bool samePlace(Location other) =>
       name == other.name &&
       (latitude - other.latitude).abs() < 0.001 &&

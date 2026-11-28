@@ -53,12 +53,10 @@ class _HomeScreenState extends State<HomeScreen> {
     final saved = await SettingsStore.load();
     if (!mounted) return;
     setState(() => _settings = saved);
-    _loadSavedCities(); // runs at the same time as the weather download
+    _loadSavedCities(); 
     await _loadWeather();
   }
 
-  /// Saved cities come from the backend. If it can't be reached, the
-  /// preset cities still work.
   Future<void> _loadSavedCities() async {
     if (!widget.backend.isConfigured) return;
     try {
@@ -257,7 +255,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _detailsGrid(WeatherReport report, bool f) {
     final c = report.current;
     final air = report.airQuality;
-    // Tapping a tile opens the weather source's page for this city.
+
     final place = _settings.location;
     void openForecast() =>
         openLink(context, widget.provider.forecastPageUrl(place));

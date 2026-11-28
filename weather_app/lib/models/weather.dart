@@ -1,7 +1,4 @@
-/// Weather models shared by every provider.
-///
-/// Temperatures are always stored in Celsius. The UI converts to
-/// Fahrenheit when the user picks it in Settings.
+
 class CurrentWeather {
   final double temperature;
   final double feelsLike; // "RealFeel"
@@ -52,7 +49,6 @@ class AirQuality {
 
   const AirQuality({required this.usAqi, required this.pm25});
 
-  /// US EPA category name for the AQI value.
   String get category {
     if (usAqi <= 50) return 'Good';
     if (usAqi <= 100) return 'Moderate';
@@ -63,12 +59,11 @@ class AirQuality {
   }
 }
 
-/// Everything the Home screen needs for one location.
 class WeatherReport {
   final CurrentWeather current;
-  final List<DailyForecast> daily; // index 0 is today
-  final AirQuality? airQuality; // null if the air-quality call failed
-  final List<String> officialAlerts; // empty for providers without alerts
+  final List<DailyForecast> daily;
+  final AirQuality? airQuality; 
+  final List<String> officialAlerts;
 
   const WeatherReport({
     required this.current,

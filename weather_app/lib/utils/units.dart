@@ -1,4 +1,4 @@
-/// Temperatures are stored in Celsius. This formats them for display.
+
 String formatTemp(double celsius, bool useFahrenheit, {bool showUnit = true}) {
   final value = useFahrenheit ? celsius * 9 / 5 + 32 : celsius;
   final unit = showUnit ? (useFahrenheit ? '°F' : '°C') : '°';

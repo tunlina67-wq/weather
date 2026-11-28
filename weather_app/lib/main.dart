@@ -10,7 +10,7 @@ void main() {
   runApp(const WeatherApp());
 }
 
-/// To try another weather source, change this line only.
+
 final WeatherProvider weatherProvider = OpenMeteoProvider();
 
 class WeatherApp extends StatelessWidget {

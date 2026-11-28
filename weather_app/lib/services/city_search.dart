@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 
 import '../models/location.dart';
 
-/// Finds cities by name with Open-Meteo's free geocoding API (no key).
+
 class CitySearch {
   final http.Client _client;
 
@@ -28,7 +28,7 @@ class CitySearch {
       final region = m['admin1'] as String?;
       final country = m['country'] as String? ?? '';
       return Location(
-        // Add the province/state so cities with the same name can be told apart.
+
         name: region != null && region != m['name']
             ? '${m['name']} ($region)'
             : m['name'] as String,

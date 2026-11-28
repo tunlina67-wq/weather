@@ -4,7 +4,7 @@ import '../models/weather.dart';
 import '../utils/units.dart';
 import '../utils/weather_codes.dart';
 
-/// Big card at the top of Home: location, icon, current temp, high/low.
+
 class CurrentWeatherCard extends StatelessWidget {
   final String locationName;
   final WeatherReport report;
