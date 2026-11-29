@@ -113,7 +113,10 @@ class _HomeScreenState extends State<HomeScreen> {
       context,
       MaterialPageRoute(
         builder: (context) => AddCityScreen(
-            backend: widget.backend, citySearch: widget.citySearch),
+          backend: widget.backend,
+          citySearch: widget.citySearch,
+          existingCities: [...presetLocations, ..._savedCities],
+        ),
       ),
     );
     if (city != null) {

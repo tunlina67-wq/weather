@@ -9,8 +9,15 @@ class AddCityScreen extends StatefulWidget {
   final BackendService backend;
   final CitySearch citySearch;
 
-  const AddCityScreen(
-      {super.key, required this.backend, required this.citySearch});
+  /// Cities already in the drawer (presets and saved), used to stop duplicates.
+  final List<Location> existingCities;
+
+  const AddCityScreen({
+    super.key,
+    required this.backend,
+    required this.citySearch,
+    this.existingCities = const [],
+  });
 
   @override
   State<AddCityScreen> createState() => _AddCityScreenState();
@@ -52,6 +59,11 @@ class _AddCityScreenState extends State<AddCityScreen> {
   Future<void> _save(Location city) async {
     setState(() => _saving = true);
     try {
+      // Checked here first so the message shows at once; the backend
+      // checks again (409) in case the list here is out of date.
+      if (widget.existingCities.any((c) => c.samePlace(city))) {
+        throw Exception('${city.name} is already in your cities');
+      }
       final saved = await widget.backend.addCity(city);
       if (!mounted) return;
       Navigator.pop(context, saved);

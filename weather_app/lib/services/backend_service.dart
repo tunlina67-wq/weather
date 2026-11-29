@@ -45,11 +45,24 @@ class BackendService {
         {'device_id': await SettingsStore.deviceId(), ...city.toJson()});
     final response = await _client.post(Uri.parse('$baseUrl/cities'),
         headers: _headers, body: body);
+    if (response.statusCode == 409) {
+      // Duplicate: the backend explains which city, e.g. "Tokyo is already in your saved cities".
+      throw Exception(_errorText(response, 'This city is already saved'));
+    }
     if (response.statusCode != 200) {
       throw Exception('Could not save city (${response.statusCode})');
     }
     return Location.fromJson(
         json.decode(response.body) as Map<String, dynamic>);
+  }
+
+  /// Reads `{ "error": "..." }` from a backend reply, or uses [fallback].
+  String _errorText(http.Response response, String fallback) {
+    try {
+      final error = (json.decode(response.body) as Map)['error'];
+      if (error is String && error.isNotEmpty) return error;
+    } catch (_) {}
+    return fallback;
   }
 
   Future<void> deleteCity(Location city) async {
