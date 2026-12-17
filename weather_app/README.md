@@ -2,7 +2,7 @@
 
 A Flutter weather app with a Node.js backend. Pick a city from the side drawer to see the current weather, today's high and low, a 3-day forecast (7 days with "Show more"), RealFeel, UV index, air quality, humidity, sunrise and sunset.
 
-Course project for CSC452 · Team project · My role: [add your role, e.g. Flutter UI, backend, testing]
+Course project for CSC452 · Team project · My role: [api,frontend,UIUX_Design]
 
 ## Screenshots
 
