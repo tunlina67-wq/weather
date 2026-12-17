@@ -8,12 +8,11 @@ Course project for CSC452 · Team project · My role: API, frontend, UI/UX desig
 
 | Home | Current weather card |
 |---|---|
-| ![Home screen](screenshots/homescreen.png) | ![Current weather card](screenshots/homescreenmaincard.png) |
+| ![Home screen](weather_app/screenshots/homescreen.png) | ![Current weather card](weather_app/screenshots/homescreenmaincard.png) |
 
 | My cities | Settings |
 |---|---|
-| ![Saved cities](screenshots/savecities.png) | ![Settings](screenshots/settings.png) |
-
+| ![Saved cities](weather_app/screenshots/savecities.png) | ![Settings](weather_app/screenshots/settings.png) |
 ## Features
 
 - Current weather, today's high and low, and a 3-day forecast with a "Show more" button for 7 days
