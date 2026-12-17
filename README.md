@@ -75,6 +75,20 @@ Write a class that implements `WeatherProvider` (for example `WeatherApiProvider
 
 Run `flutter test`. It checks the Open-Meteo parsing, the alerts, the Home screen, adding and deleting cities, and the feedback form, using sample data.
 
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| "My cities" or the feedback form doesn't work, but the weather does | The app can't reach the backend. Check that `backendUrl` in `lib/config.dart` is your deployed Vercel URL and that the backend is running. |
+| The app can't reach the backend running on your computer | In the Android emulator, `localhost` is the emulator itself, so use `http://10.0.2.2:3000`. Make sure `node index.js` is still running in `weather_backend`. |
+| Testing the local backend on a real phone | `10.0.2.2` only works in the emulator. Put the phone on the same Wi-Fi as your computer and use your computer's local IP address (for example `http://192.168.1.20:3000`). |
+| "Cleartext HTTP traffic not permitted" error | Android blocks plain `http`. For local tests only, add `android:usesCleartextTraffic="true"` (see [Testing with the backend on your computer](#testing-with-the-backend-on-your-computer)). Remove it again before building a release, because the Vercel URL uses `https`. |
+| Missing package errors after cloning or pulling | Run `flutter pub get` inside `weather_app`. |
+| `flutter run` says no device was found | Start an emulator in Android Studio first, or plug in a phone with USB debugging turned on. Check with `flutter devices`. |
+| City search or the weather shows nothing | Open-Meteo needs an internet connection. Check that the emulator or phone is online. |
+| Temperatures show in the wrong unit, or no extreme weather warnings appear | Both are controlled on the **Settings** screen (°C / °F and extreme weather alerts on or off). |
+
+
 ## Credits
 
 Weather data by [Open-Meteo.com](https://open-meteo.com/).
